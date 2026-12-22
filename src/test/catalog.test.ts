@@ -73,6 +73,7 @@ describe("Sabah Al Ward Valentine price", () => {
   const valentine = { ...row, slug: "al-wataniah-sabah-al-ward-valentine", price_cents: 23800 };
   it("shows R$ 269 while the remote row still has R$ 238", () => {
     expect(parseCatalog([valentine])[0]?.price).toBe(269);
+    expect(parseCatalog([valentine])[0]?.image).toBe("/images/sabah-al-ward-valentine-269.jpg");
   });
   it("follows any later remote price and leaves other products alone", () => {
     expect(parseCatalog([{ ...valentine, price_cents: 27900 }])[0]?.price).toBe(279);

@@ -17,6 +17,8 @@ export type CatalogProduct = Product & { featured: boolean };
 const individualPhotoBySlug: Readonly<Record<string, string>> = {
   "al-wataniah-sabah-al-ward-roxo": "/images/sabah-al-ward-roxo.png",
   "al-wataniah-sabah-al-ward-vermelho": "/images/sabah-al-ward-vermelho.jpg",
+  // Shared montage with this product's own price (R$ 269) in the badge.
+  "al-wataniah-sabah-al-ward-valentine": "/images/sabah-al-ward-valentine-269.jpg",
 };
 
 // Owner-confirmed price fixes. Each applies only while the remote row still has the
