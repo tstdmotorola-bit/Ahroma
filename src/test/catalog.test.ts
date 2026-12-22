@@ -69,6 +69,17 @@ describe("individual Sabah Al Ward originals", () => {
   });
 });
 
+describe("Sabah Al Ward Valentine price", () => {
+  const valentine = { ...row, slug: "al-wataniah-sabah-al-ward-valentine", price_cents: 23800 };
+  it("shows R$ 269 while the remote row still has R$ 238", () => {
+    expect(parseCatalog([valentine])[0]?.price).toBe(269);
+  });
+  it("follows any later remote price and leaves other products alone", () => {
+    expect(parseCatalog([{ ...valentine, price_cents: 27900 }])[0]?.price).toBe(279);
+    expect(parseCatalog([{ ...row, price_cents: 23800 }])[0]?.price).toBe(238);
+  });
+});
+
 describe("original photos", () => {
   it("links the uploaded Invictus photo without changing the price", () => {
     const [p] = parseCatalog([row]);

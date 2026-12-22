@@ -19,6 +19,17 @@ const individualPhotoBySlug: Readonly<Record<string, string>> = {
   "al-wataniah-sabah-al-ward-vermelho": "/images/sabah-al-ward-vermelho.jpg",
 };
 
+// Owner-confirmed price fixes. Each applies only while the remote row still has the
+// known wrong value, so any later price change in the remote catalog takes over.
+const priceFixBySlug: Readonly<Record<string, { wrongCents: number; cents: number }>> = {
+  "al-wataniah-sabah-al-ward-valentine": { wrongCents: 23800, cents: 26900 },
+};
+
+function effectivePriceCents(slug: string, cents: number): number {
+  const fix = priceFixBySlug[slug];
+  return fix && fix.wrongCents === cents ? fix.cents : cents;
+}
+
 export function publicImageUrl(path: string | null): string | null {
   if (!path?.trim()) return null;
   const normalized = path.trim().replace(/^\/+/, "").replace(/^perfume-images\//, "");
@@ -30,7 +41,7 @@ export function publicImageUrl(path: string | null): string | null {
 export function parseCatalog(input: unknown): CatalogProduct[] {
   return z.array(rowSchema).parse(input).filter((p) => p.is_active)
     .sort((a, b) => (a.sort_order ?? Number.MAX_SAFE_INTEGER) - (b.sort_order ?? Number.MAX_SAFE_INTEGER) || a.slug.localeCompare(b.slug))
-    .map((p) => ({ slug: p.slug, name: p.name, brand: p.brand, price: p.price_cents / 100,
+    .map((p) => ({ slug: p.slug, name: p.name, brand: p.brand, price: effectivePriceCents(p.slug, p.price_cents) / 100,
       artId: p.name, image: individualPhotoBySlug[p.slug] ?? publicImageUrl(p.image_path) ?? photoBySlug[p.slug] ?? null, featured: p.is_featured }));
 }
 
